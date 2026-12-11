@@ -1,0 +1,45 @@
+name: Sync to Hugging Face
+
+# Mirrors results to the dataset https://huggingface.co/datasets/CHML-real/flowdiv-bench
+# on every push that changes them, or on demand. Needs the repository secret HF_TOKEN
+# (a Hugging Face token with write access).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "runs/**"
+      - "analysis/**"
+      - "machines/**"
+      - "workflows/**"
+      - "plans/**"
+      - "hf/README.md"
+  workflow_dispatch:
+
+concurrency:
+  group: hf-sync
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      HF_REPO: CHML-real/flowdiv-bench
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -U huggingface_hub
+      - name: Stage files
+        run: |
+          mkdir -p stage
+          cp hf/README.md stage/README.md
+          cp -r runs analysis machines workflows plans stage/
+      - name: Upload
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          test -n "$HF_TOKEN" || { echo "HF_TOKEN secret is missing"; exit 1; }
+          hf upload "$HF_REPO" stage . --repo-type dataset \
+            --commit-message "sync from GitHub ${GITHUB_SHA::7}"

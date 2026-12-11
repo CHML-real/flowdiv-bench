@@ -16,6 +16,10 @@ needs a real model lives here. Results up to 2026-12-11 were measured with flowd
 Phase 0 checks, in order: trajectory identical with probing on and off, extra GPU memory below
 2 % of total VRAM, trace stable across eta, relative standard error below 10 %.
 
+Results are mirrored to the Hugging Face dataset
+[CHML-real/flowdiv-bench](https://huggingface.co/datasets/CHML-real/flowdiv-bench) by
+`.github/workflows/hf-sync.yml` on every push that changes them (secret `HF_TOKEN` required).
+
 ## Layout
 
 | Path | Contents |
