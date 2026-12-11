@@ -27,7 +27,7 @@ Measurement at call 2, sigma 0.9, 8 Rademacher probes.
 - `zi_00001_.png` (probe run) vs `zi_00002_.png` (base run): max abs diff 248/255.
 - Candidates: (a) probing leaks into the trajectory (e.g. the model reuses an output buffer),
   (b) run-to-run GPU nondeterminism (dynamic VRAM streaming, kernels), (c) first-run warm-up.
-- flowdiv 3a-next adds per-call output digests, a mutation check and a re-evaluation check, and
+- flowdiv 13e78da adds per-call output digests, a mutation check and a re-evaluation check, and
   returns a copy of the measured output. Next runs decide between (a) and (b).
 
 ## Next runs (see plans/phase0-lite-zimage.md, round 2)

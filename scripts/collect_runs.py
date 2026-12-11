@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import shutil
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -55,7 +56,7 @@ def main() -> None:
                 }
             )
     if pairs:
-        (dst_root / "image_checks.json").write_text(json.dumps(pairs, indent=2))
+        (dst_root / f"image_checks_{time.strftime('%Y%m%d_%H%M%S')}.json").write_text(json.dumps(pairs, indent=2))
         for p in pairs:
             print("image", p)
 
