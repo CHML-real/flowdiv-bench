@@ -52,3 +52,21 @@ Measurement at call 2, sigma 0.9, 8 Rademacher probes.
 Set RandomNoise `control after generate` to **fixed** before queueing. Runs: zi_base4, zi_base5
 (probe off), zi_eta3 (probe on, etas 0.01,0.03,0.1). Pass: base4 = base5 digests and images
 identical; eta3 digests equal to base4 at every call.
+
+## Round 3 — PASS (flowdiv 29c3325, RandomNoise fixed)
+
+Note: the probe-on run was queued without renaming, so it is stored as
+`zi_base5_20261211_160928` (probe_enabled = true). `zi_base5_20261211_160710` is the probe-off run.
+
+- Same noise seed 885601364929375 and identical initial noise digest in all three runs.
+- Call digests identical at all 8 calls and identical final latent digest, probe on vs off.
+- Images zi_00006/7/8: max abs diff 0. Probing leaves the trajectory bit-identical.
+- Self-check at the measured call: mutation 0.0, re-evaluation 0.0.
+- Peak VRAM 0.4849 / 0.4851 → 0.4998 GB (+3.1 %, within 5 %). Time 34 s → 120 s (24 probe
+  calls + 1 re-evaluation).
+- Trace at sigma 0.9: 44567 ± 453 / 44172 ± 392 / 43831 ± 157 (eta 0.01 / 0.03 / 0.1),
+  all within 2 SEM of each other.
+- Sensitivity still noise-dominated (3.18e6 / 9.11e5 / 3.94e5); estimator change pending.
+
+Phase 0-lite criteria 1 (identity) and 2 (VRAM) pass; trace passes criterion 3. Sensitivity fails
+criterion 3 until the estimator is fixed.
