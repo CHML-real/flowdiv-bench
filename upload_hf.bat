@@ -17,7 +17,6 @@ if exist "%STAGE%" rmdir /s /q "%STAGE%"
 mkdir "%STAGE%"
 copy /y hf\README.md "%STAGE%\README.md" >nul
 for %%D in (runs analysis machines workflows plans) do robocopy "%%D" "%STAGE%\%%D" /E /NFL /NDL /NJH /NJS /NP >nul
-"%HF%" repo create "%REPO%" --repo-type dataset --exist-ok || goto :fail
 "%HF%" upload "%REPO%" "%STAGE%" . --repo-type dataset --commit-message "flowdiv bench results" || goto :fail
 echo.
 echo done: https://huggingface.co/datasets/%REPO%
