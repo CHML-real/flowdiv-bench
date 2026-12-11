@@ -70,3 +70,29 @@ Note: the probe-on run was queued without renaming, so it is stored as
 
 Phase 0-lite criteria 1 (identity) and 2 (VRAM) pass; trace passes criterion 3. Sensitivity fails
 criterion 3 until the estimator is fixed.
+
+## Round 4 — zi_n32, zi_sig (flowdiv 29c3325)
+
+Both runs: call digests identical to zi_base4 at every call; all self-checks 0.0.
+
+- n = 32 at sigma 0.9: Tr = 44047 ± 295 (relative SEM 0.67 %, criterion < 10 %: PASS).
+  Agrees with the n = 8 value 44567 ± 453 (difference 520, combined SEM 541).
+- Cost: 32 probes + 1 re-evaluation → 143 s; 6 measurements x 8 probes → 209 s.
+
+Trace profile (eta 0.01, 8 probes, D = 262144):
+
+| call | sigma | Tr J / D | rel SEM | div u = (Tr J − D)/sigma |
+|---|---|---|---|---|
+| 2 | 0.900 | 0.170 | 1.0 % | −2.42e5 |
+| 3 | 0.833 | 0.180 | 0.8 % | −2.58e5 |
+| 4 | 0.750 | 0.213 | 0.7 % | −2.75e5 |
+| 5 | 0.643 | 0.242 | 0.5 % | −3.09e5 |
+| 6 | 0.500 | 0.279 | 0.3 % | −3.78e5 |
+| 7 | 0.300 | 0.318 | 0.2 % | −5.96e5 |
+
+Tr J / D rises smoothly and monotonically as noise falls: at high noise the x0 prediction depends
+weakly on x; closer to the data it tracks x more. Relative SEM shrinks with sigma, so fewer probes
+suffice late in sampling. (Posterior-variance reading is gated off: distilled, 8 steps.)
+
+Phase 0-lite status: identity PASS, VRAM PASS, trace stability PASS, SEM PASS.
+Sensitivity: FAIL (rounding-noise dominated) — estimator rework in flowdiv before Wan 5B.
