@@ -3,7 +3,7 @@
 Local GPU runs and results for [flowdiv](https://github.com/CHML-real/flowdiv)
 ([PyPI](https://pypi.org/project/flowdiv/)). The package repo runs CPU tests only; everything that
 needs a real model lives here. Results up to 2026-12-11 were measured with flowdiv 0.1.0
-(commits 13e78da–37a0d4e on main, all before the 0.1.0 release).
+(main commits b04978a–37a0d4e, all before the 0.1.0 tag; each `summary.json` records its version).
 
 ## Results so far
 
