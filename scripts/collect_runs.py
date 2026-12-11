@@ -36,22 +36,28 @@ def main() -> None:
         print("copied", run.name)
 
     images = sorted(IMG.glob("*.png"), key=lambda p: p.stat().st_mtime)
-    if len(images) >= 2:
-        a, b = images[-2], images[-1]
-        xa = np.asarray(Image.open(a).convert("RGB"), dtype=np.int16)
-        xb = np.asarray(Image.open(b).convert("RGB"), dtype=np.int16)
-        diff = int(np.abs(xa - xb).max()) if xa.shape == xb.shape else None
-        check = {
-            "a": a.name,
-            "b": b.name,
-            "same_shape": xa.shape == xb.shape,
-            "max_abs_diff_0_255": diff,
-            "identical": diff == 0,
-        }
-        (dst_root / f"image_check_{a.stem}_{b.stem}.json").write_text(
-            json.dumps(check, indent=2)
-        )
-        print("image check:", check)
+    arrays = {p.name: np.asarray(Image.open(p).convert("RGB"), dtype=np.int16) for p in images}
+    pairs = []
+    names = list(arrays)
+    for i, a in enumerate(names):
+        for b in names[i + 1 :]:
+            xa, xb = arrays[a], arrays[b]
+            if xa.shape != xb.shape:
+                continue
+            d = np.abs(xa - xb)
+            pairs.append(
+                {
+                    "a": a,
+                    "b": b,
+                    "max_abs": int(d.max()),
+                    "mean_abs": float(d.mean()),
+                    "frac_pixels_changed": float((d.max(axis=-1) > 0).mean()),
+                }
+            )
+    if pairs:
+        (dst_root / "image_checks.json").write_text(json.dumps(pairs, indent=2))
+        for p in pairs:
+            print("image", p)
 
 
 if __name__ == "__main__":

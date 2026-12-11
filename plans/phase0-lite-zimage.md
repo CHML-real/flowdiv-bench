@@ -18,3 +18,18 @@ with the same settings (seed 42, res_multistep, simple, 8 steps, shift 3, no neg
 
 Pass criteria as in `phase0-wan22-5b.md`: #2 image identical to #1, peak VRAM within +5 %,
 sensitivity agrees across eta within 2 SEM, #3 relative SEM < 10 %.
+
+## Round 2 (after `flowdiv_bench.bat update`)
+
+Round 1 result: trace stable, sensitivity noise-dominated, images differ (see `analysis/`).
+ComfyUI only re-executes when an input changes, so every run needs a new `run_name`.
+
+| # | run_name | probe_enabled | etas | Checks |
+|---|---|---|---|---|
+| 5 | zi_base2 | False | – | call_digests vs #6: determinism without probing |
+| 6 | zi_base3 | False | – | |
+| 7 | zi_eta2 | True | 0.01,0.03,0.1 | digests vs #5/#6 up to the measured call; self_checks; S(h) fit |
+
+Reading: if #5 and #6 digests already differ, the GPU run is nondeterministic and image identity
+must be judged against that spread. If #5 = #6 but #7 differs only after the measured call,
+probing leaks (check `self_checks.output_mutated_max_abs`).
