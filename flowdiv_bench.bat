@@ -8,12 +8,13 @@ rem
 rem   flowdiv_bench.bat           set up if needed, then start ComfyUI
 rem   flowdiv_bench.bat update    pull ComfyUI + flowdiv, reinstall, then start
 rem   flowdiv_bench.bat setup     set up only, do not start
+rem   flowdiv_bench.bat torch     reinstall torch from TORCH_INDEX, then start
 rem ===========================================================================
 
 set "ROOT=%~dp0"
 set "WORK=%ROOT%work"
 set "MODELS_FROM=C:\Users\user\Desktop\Core\Expert\ComfyUI_windows_portable_nvidia_cu126\ComfyUI_windows_portable\ComfyUI"
-set "TORCH_INDEX=https://download.pytorch.org/whl/cu128"
+set "TORCH_INDEX=https://download.pytorch.org/whl/cu130"
 set "PORT=8189"
 set "MODE=%~1"
 
@@ -33,6 +34,11 @@ rem --- 2. torch (CUDA) -------------------------------------------------------
 "%VPY%" -c "import torch" 2>nul || (
   echo [2/6] installing torch from %TORCH_INDEX%
   "%VPY%" -m pip install torch torchvision torchaudio --index-url %TORCH_INDEX% || goto :fail
+)
+
+if /i "%MODE%"=="torch" (
+  echo reinstalling torch from %TORCH_INDEX%
+  "%VPY%" -m pip install --force-reinstall --no-deps torch torchvision torchaudio --index-url %TORCH_INDEX% || goto :fail
 )
 
 rem --- 3. ComfyUI ------------------------------------------------------------
