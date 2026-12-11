@@ -1,4 +1,6 @@
-# Phase 0 — Wan 2.2 A14B T2V + Lightning (win-rtx3060)
+# Phase 0b — Wan 2.2 A14B T2V + Lightning (win-rtx3060)
+
+Run after Phase 0 (5B) passes. Needs GGUF Q4_K_M experts and a page file of at least 32 GB.
 
 Goal: check that probing (1) leaves the trajectory unchanged, (2) does not raise peak VRAM,
 (3) gives a stable sensitivity estimate across eta, before any interpretation work.
