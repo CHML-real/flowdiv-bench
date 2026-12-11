@@ -1,0 +1,166 @@
+{
+  "config": {
+    "sigma_min": 0.3,
+    "sigma_max": 0.95,
+    "max_measurements": 1,
+    "num_probes": 8,
+    "etas": [
+      0.01,
+      0.03,
+      0.1
+    ],
+    "pool": 4,
+    "seed": 1181452712,
+    "central": false,
+    "tol": null,
+    "quantities": [
+      "sensitivity",
+      "trace",
+      "diag"
+    ]
+  },
+  "model_calls": 8,
+  "call_digests": [
+    -24253.72787384421,
+    -23693.161598582286,
+    -25137.509873884497,
+    -28252.28027286986,
+    -30979.63200345356,
+    -31536.097042391542,
+    -32671.269769708626,
+    -33474.382606581086
+  ],
+  "final_digest": -33474.38260694989,
+  "self_checks": [
+    {
+      "call_index": 2.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.112783432006836
+    }
+  ],
+  "measurements": [
+    {
+      "call_index": 2,
+      "sigma": [
+        0.8999999761581421
+      ],
+      "eta": 0.01,
+      "h": [
+        0.009144396521151066
+      ],
+      "n_probes": 8,
+      "dim": 262144,
+      "stopped_early": false,
+      "sensitivity_total": [
+        3139397.25
+      ],
+      "sensitivity_total_sem": [
+        80540.3359375
+      ],
+      "trace": [
+        43641.81640625
+      ],
+      "trace_sem": [
+        608.3767700195312
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 1181452712
+    },
+    {
+      "call_index": 2,
+      "sigma": [
+        0.8999999761581421
+      ],
+      "eta": 0.03,
+      "h": [
+        0.027433190494775772
+      ],
+      "n_probes": 8,
+      "dim": 262144,
+      "stopped_early": false,
+      "sensitivity_total": [
+        883501.5
+      ],
+      "sensitivity_total_sem": [
+        17553.84765625
+      ],
+      "trace": [
+        43188.79296875
+      ],
+      "trace_sem": [
+        293.10711669921875
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 1181452712
+    },
+    {
+      "call_index": 2,
+      "sigma": [
+        0.8999999761581421
+      ],
+      "eta": 0.1,
+      "h": [
+        0.0914439707994461
+      ],
+      "n_probes": 8,
+      "dim": 262144,
+      "stopped_early": false,
+      "sensitivity_total": [
+        370961.0625
+      ],
+      "sensitivity_total_sem": [
+        13484.2412109375
+      ],
+      "trace": [
+        43463.91015625
+      ],
+      "trace_sem": [
+        187.18406677246094
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 1181452712
+    }
+  ],
+  "probe_enabled": true,
+  "model_tag": "zimage_turbo",
+  "profile": {
+    "distilled": true,
+    "cfg_mixed": false,
+    "num_steps": 8
+  },
+  "allowed_quantities": [
+    "jacobian_diag",
+    "sensitivity",
+    "trace"
+  ],
+  "environment": {
+    "flowdiv": "0.1.0",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_total_gb": 11.99951171875
+  },
+  "seconds": 115.88656854629517,
+  "sigmas": [
+    1.0,
+    0.9545454382896423,
+    0.8999999761581421,
+    0.8333333134651184,
+    0.75,
+    0.6428571343421936,
+    0.5,
+    0.30000001192092896,
+    0.0
+  ],
+  "latent_shape": [
+    1,
+    16,
+    128,
+    128
+  ],
+  "peak_vram_gb": 0.49980028346180916
+}
