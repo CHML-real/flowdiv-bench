@@ -36,6 +36,27 @@ def main() -> None:
             shutil.copy2(maps, dst / "maps.pt")
         print("copied", run.name)
 
+    # Trajectory identity from digests: runs with the same initial noise are compared
+    # with the earliest probe-off run of that group.
+    runs = []
+    for f in sorted(dst_root.glob("*/summary.json")):
+        d = json.loads(f.read_text())
+        if d.get("initial_digest") is not None:
+            runs.append((f.parent.name, d))
+    groups: dict[float, list] = {}
+    for name, d in runs:
+        groups.setdefault(d["initial_digest"], []).append((name, d))
+    for members in groups.values():
+        refs = [m for m in members if not m[1]["probe_enabled"]]
+        if not refs:
+            continue
+        ref_name, ref = refs[0]
+        for name, d in members:
+            if name == ref_name:
+                continue
+            same = d["call_digests"] == ref["call_digests"]
+            print(f"trajectory {name} vs {ref_name}: {'IDENTICAL' if same else 'DIFFERENT'}")
+
     images = sorted(IMG.glob("*.png"), key=lambda p: p.stat().st_mtime)
     arrays = {p.name: np.asarray(Image.open(p).convert("RGB"), dtype=np.int16) for p in images}
     pairs = []

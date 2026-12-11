@@ -35,3 +35,12 @@ If #1 runs out of VRAM: 25 frames, then 640x384. Put the change in `run_name`.
 
 Each measurement costs `num_probes x len(etas)` extra model calls (x2 with CFG, since the probe
 wraps the CFG-combined model call). #2 adds 24 calls to a 20-step run.
+
+## Workflow (2026-12-11)
+
+`workflows/wan22_5b_t2v_phase0_api.json` — ComfyUI Wan 2.2 5B template settings:
+wan2.2_ti2v_5B_fp16, umt5_xxl_fp8_e4m3fn_scaled (type wan), wan2.2_vae, ModelSamplingSD3 shift 8,
+Wan22ImageToVideoLatent 832x480x33, CFGGuider cfg 5, uni_pc, simple, 20 steps, seed 42,
+CreateVideo 24 fps + SaveVideo. Sampler path goes through FlowDivPhase0Probe.
+Identity is checked from latent call digests (`collect.bat` prints IDENTICAL / DIFFERENT),
+not from decoded video files. Each probed model call is a CFG call (cond + uncond).
