@@ -5,3 +5,4 @@
 *.safetensors
 *.gguf
 __pycache__/
+work/
