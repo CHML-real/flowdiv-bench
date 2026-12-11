@@ -33,3 +33,9 @@ ComfyUI only re-executes when an input changes, so every run needs a new `run_na
 Reading: if #5 and #6 digests already differ, the GPU run is nondeterministic and image identity
 must be judged against that spread. If #5 = #6 but #7 differs only after the measured call,
 probing leaks (check `self_checks.output_mutated_max_abs`).
+
+## Round 5 — cross sensitivity (flowdiv `sensitivity_method = cross`)
+
+One run, RandomNoise fixed: `zi_cross`, probe on, etas 0.003,0.01,0.03,0.1, 8 probes,
+max_measurements 1 (sigma 0.9). 4 x 8 x 3 = 96 extra calls (~5-6 min).
+Pass: cross sensitivity agrees across eta within 2 SEM (naive is reported alongside and should not).

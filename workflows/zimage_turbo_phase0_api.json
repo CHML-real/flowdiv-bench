@@ -96,14 +96,15 @@
       "sigma_max": 0.95,
       "max_measurements": 1,
       "num_probes": 8,
-      "etas": "0.01,0.03,0.1",
+      "etas": "0.003,0.01,0.03,0.1",
       "pool": 4,
-      "run_name": "zi_base4",
+      "run_name": "zi_cross",
       "model_tag": "zimage_turbo",
       "cfg": 1.0,
       "distilled": true,
-      "probe_enabled": false,
-      "probe_seed": 0
+      "probe_enabled": true,
+      "probe_seed": 0,
+      "sensitivity_method": "cross"
     }
   },
   "12": {
