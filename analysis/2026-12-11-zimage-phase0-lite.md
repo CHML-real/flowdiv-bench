@@ -31,3 +31,24 @@ Measurement at call 2, sigma 0.9, 8 Rademacher probes.
   returns a copy of the measured output. Next runs decide between (a) and (b).
 
 ## Next runs (see plans/phase0-lite-zimage.md, round 2)
+
+## Round 2 (zi_base2, zi_base3, zi_eta2) — flowdiv 13e78da
+
+- `self_checks` at the measured call: output mutated 0.0, re-evaluation diff 0.0. Probing does not
+  leak into the returned output and the model is deterministic at a fixed input.
+- All 5 images differ everywhere (mean abs 34–52 / 255, >99.9 % of pixels): these are different
+  images, not numerical drift. Cause: in the GUI, `control_after_generate` on RandomNoise (and on
+  the probe node's `seed` input) defaults to randomize, so every queue used a new noise seed
+  (the base run recorded probe seed 504797864). Baseline runs were not instrumented, so this could
+  not be confirmed from digests. Fixed in flowdiv (next commit): baselines record call digests,
+  `noise_seed` and `initial_digest`; the probe input is renamed `probe_seed`.
+- Sensitivity at sigma 0.9 (zi_eta2): eta 0.01 / 0.03 / 0.1 → 3.14e6 / 8.84e5 / 3.71e5.
+  Trace: 43642 ± 608 / 43189 ± 293 / 43464 ± 187 — again consistent.
+  A + B/h² fits badly (B ≈ 212 from 0.01/0.03, ≈ 424 from 0.03/0.1), so a two-eta extrapolation
+  is not a valid correction. Candidate: cross-product of two differences with disjoint evaluation
+  points, E[D1·D2] = ‖Jε‖² + O(h), which cancels the rounding roughness if it decorrelates.
+
+## Round 3
+Set RandomNoise `control after generate` to **fixed** before queueing. Runs: zi_base4, zi_base5
+(probe off), zi_eta3 (probe on, etas 0.01,0.03,0.1). Pass: base4 = base5 digests and images
+identical; eta3 digests equal to base4 at every call.
