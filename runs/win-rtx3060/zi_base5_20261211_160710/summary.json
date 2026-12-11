@@ -1,0 +1,76 @@
+{
+  "config": {
+    "sigma_min": 0.3,
+    "sigma_max": 0.95,
+    "max_measurements": 0,
+    "num_probes": 8,
+    "etas": [
+      0.01,
+      0.03,
+      0.1
+    ],
+    "pool": 4,
+    "seed": 0,
+    "central": false,
+    "tol": null,
+    "quantities": [
+      "sensitivity",
+      "trace",
+      "diag"
+    ]
+  },
+  "model_calls": 8,
+  "call_digests": [
+    -25092.023860497517,
+    -24578.15223563765,
+    -26523.09217555402,
+    -28915.52011206199,
+    -31552.973024112172,
+    -32224.044631637284,
+    -33488.815928491764,
+    -34333.015178401256
+  ],
+  "final_digest": -34333.01517615304,
+  "self_checks": [],
+  "measurements": [],
+  "probe_enabled": false,
+  "noise_seed": 885601364929375,
+  "initial_digest": 122.45078047594575,
+  "model_tag": "zimage_turbo",
+  "profile": {
+    "distilled": true,
+    "cfg_mixed": false,
+    "num_steps": 8
+  },
+  "allowed_quantities": [
+    "jacobian_diag",
+    "sensitivity",
+    "trace"
+  ],
+  "environment": {
+    "flowdiv": "0.1.0",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_total_gb": 11.99951171875
+  },
+  "seconds": 34.21308875083923,
+  "sigmas": [
+    1.0,
+    0.9545454382896423,
+    0.8999999761581421,
+    0.8333333134651184,
+    0.75,
+    0.6428571343421936,
+    0.5,
+    0.30000001192092896,
+    0.0
+  ],
+  "latent_shape": [
+    1,
+    16,
+    128,
+    128
+  ],
+  "peak_vram_gb": 0.4851212650537491
+}
