@@ -1,0 +1,280 @@
+{
+  "config": {
+    "sigma_min": 0.3,
+    "sigma_max": 0.95,
+    "max_measurements": 6,
+    "num_probes": 8,
+    "etas": [
+      0.01
+    ],
+    "pool": 4,
+    "seed": 0,
+    "central": false,
+    "tol": null,
+    "quantities": [
+      "sensitivity",
+      "trace",
+      "diag"
+    ]
+  },
+  "model_calls": 8,
+  "call_digests": [
+    -25092.023860497517,
+    -24578.15223563765,
+    -26523.09217555402,
+    -28915.52011206199,
+    -31552.973024112172,
+    -32224.044631637284,
+    -33488.815928491764,
+    -34333.015178401256
+  ],
+  "final_digest": -34333.01517615304,
+  "self_checks": [
+    {
+      "call_index": 2.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.145964503288269
+    },
+    {
+      "call_index": 3.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.1504411697387695
+    },
+    {
+      "call_index": 4.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.1557888984680176
+    },
+    {
+      "call_index": 5.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.1560747623443604
+    },
+    {
+      "call_index": 6.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.1754292249679565
+    },
+    {
+      "call_index": 7.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.2026292085647583
+    }
+  ],
+  "measurements": [
+    {
+      "call_index": 2,
+      "sigma": [
+        0.8999999761581421
+      ],
+      "eta": 0.01,
+      "h": [
+        0.009152243845164776
+      ],
+      "n_probes": 8,
+      "dim": 262144,
+      "stopped_early": false,
+      "sensitivity_total": [
+        3174501.0
+      ],
+      "sensitivity_total_sem": [
+        179470.3125
+      ],
+      "trace": [
+        44566.796875
+      ],
+      "trace_sem": [
+        453.2508850097656
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 0
+    },
+    {
+      "call_index": 3,
+      "sigma": [
+        0.8333333134651184
+      ],
+      "eta": 0.01,
+      "h": [
+        0.008755221031606197
+      ],
+      "n_probes": 8,
+      "dim": 262144,
+      "stopped_early": false,
+      "sensitivity_total": [
+        1921457.375
+      ],
+      "sensitivity_total_sem": [
+        53212.3046875
+      ],
+      "trace": [
+        47132.6796875
+      ],
+      "trace_sem": [
+        387.8366394042969
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 0
+    },
+    {
+      "call_index": 4,
+      "sigma": [
+        0.75
+      ],
+      "eta": 0.01,
+      "h": [
+        0.008352070115506649
+      ],
+      "n_probes": 8,
+      "dim": 262144,
+      "stopped_early": false,
+      "sensitivity_total": [
+        1298445.25
+      ],
+      "sensitivity_total_sem": [
+        47584.36328125
+      ],
+      "trace": [
+        55828.0625
+      ],
+      "trace_sem": [
+        383.8567810058594
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 0
+    },
+    {
+      "call_index": 5,
+      "sigma": [
+        0.6428571343421936
+      ],
+      "eta": 0.01,
+      "h": [
+        0.008105612359941006
+      ],
+      "n_probes": 8,
+      "dim": 262144,
+      "stopped_early": false,
+      "sensitivity_total": [
+        759876.625
+      ],
+      "sensitivity_total_sem": [
+        24466.3828125
+      ],
+      "trace": [
+        63343.8203125
+      ],
+      "trace_sem": [
+        331.5009460449219
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 0
+    },
+    {
+      "call_index": 6,
+      "sigma": [
+        0.5
+      ],
+      "eta": 0.01,
+      "h": [
+        0.008217508904635906
+      ],
+      "n_probes": 8,
+      "dim": 262144,
+      "stopped_early": false,
+      "sensitivity_total": [
+        432237.59375
+      ],
+      "sensitivity_total_sem": [
+        6593.95556640625
+      ],
+      "trace": [
+        73012.4609375
+      ],
+      "trace_sem": [
+        208.57115173339844
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 0
+    },
+    {
+      "call_index": 7,
+      "sigma": [
+        0.30000001192092896
+      ],
+      "eta": 0.01,
+      "h": [
+        0.009305284358561039
+      ],
+      "n_probes": 8,
+      "dim": 262144,
+      "stopped_early": false,
+      "sensitivity_total": [
+        143163.6875
+      ],
+      "sensitivity_total_sem": [
+        1360.5009765625
+      ],
+      "trace": [
+        83262.5
+      ],
+      "trace_sem": [
+        182.10491943359375
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 0
+    }
+  ],
+  "probe_enabled": true,
+  "noise_seed": 885601364929375,
+  "initial_digest": 122.45078047594575,
+  "model_tag": "zimage_turbo",
+  "profile": {
+    "distilled": true,
+    "cfg_mixed": false,
+    "num_steps": 8
+  },
+  "allowed_quantities": [
+    "jacobian_diag",
+    "sensitivity",
+    "trace"
+  ],
+  "environment": {
+    "flowdiv": "0.1.0",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_total_gb": 11.99951171875
+  },
+  "seconds": 208.91275835037231,
+  "sigmas": [
+    1.0,
+    0.9545454382896423,
+    0.8999999761581421,
+    0.8333333134651184,
+    0.75,
+    0.6428571343421936,
+    0.5,
+    0.30000001192092896,
+    0.0
+  ],
+  "latent_shape": [
+    1,
+    16,
+    128,
+    128
+  ],
+  "peak_vram_gb": 0.5056825913488865
+}
