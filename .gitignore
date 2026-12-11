@@ -1,0 +1,7 @@
+*.mp4
+*.webm
+*.gif
+*.png
+*.safetensors
+*.gguf
+__pycache__/
