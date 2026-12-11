@@ -1,0 +1,312 @@
+{
+  "config": {
+    "sigma_min": 0.3,
+    "sigma_max": 0.95,
+    "max_measurements": 6,
+    "num_probes": 8,
+    "etas": [
+      0.01
+    ],
+    "pool": 4,
+    "seed": 0,
+    "central": false,
+    "tol": null,
+    "quantities": [
+      "sensitivity",
+      "trace",
+      "diag"
+    ],
+    "sensitivity_method": "naive"
+  },
+  "model_calls": 20,
+  "call_digests": [
+    -134189.39399320073,
+    14337.904246997088,
+    -5461.735198733397,
+    -30043.33040903695,
+    -28468.0662039523,
+    -19611.106320551597,
+    -17464.225375285372,
+    -16577.432929461356,
+    -17231.774539633654,
+    -16200.837089378852,
+    -15446.6580223809,
+    -15399.639582550619,
+    -15565.576743714046,
+    -15408.16266196128,
+    -15339.122127288487,
+    -15400.031783403596,
+    -15513.13843856519,
+    -15661.627934421645,
+    -15502.647088339552,
+    -15687.670162888942
+  ],
+  "final_digest": -15673.499379828247,
+  "self_checks": [
+    {
+      "call_index": 6.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.0697669982910156
+    },
+    {
+      "call_index": 7.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.0832014083862305
+    },
+    {
+      "call_index": 8.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.1018012762069702
+    },
+    {
+      "call_index": 9.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.1071134805679321
+    },
+    {
+      "call_index": 10.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.1293673515319824
+    },
+    {
+      "call_index": 11.0,
+      "output_mutated_max_abs": 0.0,
+      "reeval_max_abs": 0.0,
+      "output_rms": 1.1334887742996216
+    }
+  ],
+  "measurements": [
+    {
+      "call_index": 6,
+      "sigma": [
+        0.9491525292396545
+      ],
+      "eta": 0.01,
+      "h": [
+        0.009521408006548882
+      ],
+      "n_probes": 8,
+      "dim": 673920,
+      "stopped_early": false,
+      "sensitivity_total": [
+        1643494.75
+      ],
+      "sensitivity_total_sem": [
+        111490.359375
+      ],
+      "trace": [
+        13772.689453125
+      ],
+      "trace_sem": [
+        567.5769653320312
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 0,
+      "sensitivity_method": "naive"
+    },
+    {
+      "call_index": 7,
+      "sigma": [
+        0.9369369745254517
+      ],
+      "eta": 0.01,
+      "h": [
+        0.009410860016942024
+      ],
+      "n_probes": 8,
+      "dim": 673920,
+      "stopped_early": false,
+      "sensitivity_total": [
+        1517417.5
+      ],
+      "sensitivity_total_sem": [
+        44243.30859375
+      ],
+      "trace": [
+        14399.833984375
+      ],
+      "trace_sem": [
+        287.0457458496094
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 0,
+      "sensitivity_method": "naive"
+    },
+    {
+      "call_index": 8,
+      "sigma": [
+        0.9230769276618958
+      ],
+      "eta": 0.01,
+      "h": [
+        0.009288061410188675
+      ],
+      "n_probes": 8,
+      "dim": 673920,
+      "stopped_early": false,
+      "sensitivity_total": [
+        2228836.25
+      ],
+      "sensitivity_total_sem": [
+        160866.4375
+      ],
+      "trace": [
+        15841.9833984375
+      ],
+      "trace_sem": [
+        603.5094604492188
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 0,
+      "sensitivity_method": "naive"
+    },
+    {
+      "call_index": 9,
+      "sigma": [
+        0.9072164297103882
+      ],
+      "eta": 0.01,
+      "h": [
+        0.009152080863714218
+      ],
+      "n_probes": 8,
+      "dim": 673920,
+      "stopped_early": false,
+      "sensitivity_total": [
+        2423071.0
+      ],
+      "sensitivity_total_sem": [
+        119149.6640625
+      ],
+      "trace": [
+        18369.228515625
+      ],
+      "trace_sem": [
+        463.75732421875
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 0,
+      "sensitivity_method": "naive"
+    },
+    {
+      "call_index": 10,
+      "sigma": [
+        0.8888888955116272
+      ],
+      "eta": 0.01,
+      "h": [
+        0.009000958874821663
+      ],
+      "n_probes": 8,
+      "dim": 673920,
+      "stopped_early": false,
+      "sensitivity_total": [
+        2105581.0
+      ],
+      "sensitivity_total_sem": [
+        110484.8828125
+      ],
+      "trace": [
+        19031.91015625
+      ],
+      "trace_sem": [
+        423.1380615234375
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 0,
+      "sensitivity_method": "naive"
+    },
+    {
+      "call_index": 11,
+      "sigma": [
+        0.8674699068069458
+      ],
+      "eta": 0.01,
+      "h": [
+        0.008832850493490696
+      ],
+      "n_probes": 8,
+      "dim": 673920,
+      "stopped_early": false,
+      "sensitivity_total": [
+        2395038.5
+      ],
+      "sensitivity_total_sem": [
+        222554.6875
+      ],
+      "trace": [
+        21015.212890625
+      ],
+      "trace_sem": [
+        527.0110473632812
+      ],
+      "central": false,
+      "kind": "rademacher",
+      "seed": 0,
+      "sensitivity_method": "naive"
+    }
+  ],
+  "probe_enabled": true,
+  "noise_seed": 42,
+  "initial_digest": -1322.7615896766797,
+  "model_tag": "wan22_ti2v_5b",
+  "profile": {
+    "distilled": false,
+    "cfg_mixed": true,
+    "num_steps": 20
+  },
+  "allowed_quantities": [
+    "jacobian_diag",
+    "sensitivity",
+    "trace"
+  ],
+  "environment": {
+    "flowdiv": "0.1.0",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_total_gb": 11.99951171875
+  },
+  "seconds": 265.05750155448914,
+  "sigmas": [
+    1.0,
+    0.9934640526771545,
+    0.9863013625144958,
+    0.9784172773361206,
+    0.9696969985961914,
+    0.9599999785423279,
+    0.9491525292396545,
+    0.9369369745254517,
+    0.9230769276618958,
+    0.9072164297103882,
+    0.8888888955116272,
+    0.8674699068069458,
+    0.8421052694320679,
+    0.8115941882133484,
+    0.774193525314331,
+    0.7272727489471436,
+    0.6666666269302368,
+    0.5853658318519592,
+    0.47058823704719543,
+    0.29629629850387573,
+    0.0010000000474974513
+  ],
+  "latent_shape": [
+    1,
+    48,
+    9,
+    30,
+    52
+  ],
+  "peak_vram_gb": 0.6612537801265717
+}
