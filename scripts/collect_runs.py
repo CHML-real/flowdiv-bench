@@ -76,6 +76,13 @@ def main() -> None:
                     "frac_pixels_changed": float((d.max(axis=-1) > 0).mean()),
                 }
             )
+    names_now = sorted(arrays)
+    previous = sorted(dst_root.glob("image_checks_*.json"))
+    if previous:
+        last = json.loads(previous[-1].read_text())
+        seen = sorted({p["a"] for p in last} | {p["b"] for p in last})
+        if seen == names_now:
+            pairs = []  # no new images since the last check; do not write a duplicate
     if pairs:
         (dst_root / f"image_checks_{time.strftime('%Y%m%d_%H%M%S')}.json").write_text(json.dumps(pairs, indent=2))
         for p in pairs:
