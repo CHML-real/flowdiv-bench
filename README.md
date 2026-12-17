@@ -85,3 +85,9 @@ Probe node inputs that matter most:
 - Files under `runs/` are measurements and are not edited after commit; corrections go in
   `analysis/`.
 - Generated images and videos are not committed (`.gitignore`).
+
+## License
+
+CHML Restricted License (Korea Exclusion) v1.0 — see [LICENSE](LICENSE).
+Use by nationals and legal entities of the Republic of Korea is not permitted, except for the author, Chaemun Lee (이채문).
+Versions released before 2026-12-17 remain under the MIT License.
